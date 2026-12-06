@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_przyrosty_roczne",
+  "source_file": "GPW/skrypty/skrypt12.sas",
+  "source_blob_sha": "f7fa310e725c0b7d13c1eab4c6d0c14dd81f47c5",
+  "source_commit": "bc850a1f551c9eb4d36f9e553be1642c139833f2",
+  "notes": "PROC MEANS by year of the increments; prior step skrypt11 reproduced in the autoexec on 10 sample rows."
+}

@@ -1,0 +1,46 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname GPW "%sysfunc(pathname(work))"; /* stand-in for C:\SAS\GPW */
+NOTE: Library GPW assigned path=/tmp/work/r_c845d46b302045d78623a54e2e819423/work/4a2aded6-558f-46ac-bc21-b4c899b52e9f.
+3
+4          /* sample rows in the shape of GPW.Kruk_R */
+5          data GPW.Kruk_R;
+6            input Kurs_otwarcia Kurs_zamkniecia kurs_sredni rok;
+7            datalines;
+18         ;
+19         run;
+NOTE: DATA GPW.KRUK_R
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: The data set GPW.KRUK_R has 10 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+20
+21         data GPW.Kruk_stopazw;
+22         retain kurs_poczatkowy;
+23         retain kurs_koncowy;
+24         set GPW.Kruk_R;
+25         kurs_poczatkowy = Kurs_otwarcia;
+26         kurs_koncowy = Kurs_zamkniecia;
+27         stopa_zwrotu = ((kurs_koncowy - kurs_poczatkowy)/kurs_poczatkowy)*100;
+28         run;
+NOTE: DATA GPW.KRUK_STOPAZW
+
+
+NOTE: There were 10 observations read from the data set GPW.KRUK_R.
+NOTE: The data set GPW.KRUK_STOPAZW has 10 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+29
+30         proc means data = GPW.Kruk_stopazw mean;
+31         by rok;
+32         var stopa_zwrotu;
+33         output out = GPW.Kruk_stopazw_roczne mean=;
+34         format stopa_zwrotu 8.2;
+35         run;
+NOTE: PROC MEANS
+NOTE: Output dataset GPW.KRUK_STOPAZW_ROCZNE has 3 observations and 4 variables.
+NOTE: PROC MEANS statement used.

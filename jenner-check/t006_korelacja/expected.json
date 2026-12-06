@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-06T15:40:00Z",
+  "_captured_run_id": "r_2766c54a980d43baaf0d6d0b3ad523ee",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set GPW.EUR_USD_KRUK has 8 observations and 4 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

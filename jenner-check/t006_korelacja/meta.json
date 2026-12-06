@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_korelacja",
+  "source_file": "GPW/skrypty/skrypt20.sas",
+  "source_blob_sha": "9c12d3c8bb48a63c016bedf93799d487d3669306",
+  "source_commit": "bc850a1f551c9eb4d36f9e553be1642c139833f2",
+  "notes": "PROC CORR of USD, EUR and KRUK mean prices; GPW.EUR_USD_KRUK replaced by 8 sample rows."
+}

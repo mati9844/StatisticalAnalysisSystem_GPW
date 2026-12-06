@@ -1,0 +1,114 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname GPW "%sysfunc(pathname(work))"; /* stand-in for C:\SAS\GPW */
+NOTE: Library GPW assigned path=/tmp/work/r_cb926e9671704280b82a9da90f59a7ee/work/7fa62436-5b40-420d-99e1-081556f7f779.
+3
+4          /* sample rows in the shape of GPW.KRUK */
+5          data GPW.Kruk;
+6            length Data $10;
+7            input Data $ Kurs_otwarcia Kurs_zamkniecia;
+8            datalines;
+14         ;
+15         run;
+NOTE: DATA GPW.KRUK
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set GPW.KRUK has 5 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16
+17         %MACRO dodajTabele;
+18         %DO i = 2002 %TO 2021;
+19         PROC SQL;
+20         CREATE TABLE GPW.KRUK_rok&i AS
+21         SELECT * FROM GPW.KRUK
+22         WHERE Data
+23         LIKE ("&i"||"%");
+24         QUIT;
+25         RUN;
+26         %END;
+27         %MEND dodajTabele;
+28         %dodajTabele;
+NOTE: PROC SQL 
+
+NOTE: Table GPW.KRUK_ROK2002 created, with 2 rows and 3 columns.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table GPW.KRUK_ROK2003 created, with 2 rows and 3 columns.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table GPW.KRUK_ROK2004 created, with 1 rows and 3 columns.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table GPW.KRUK_ROK2005 created, with 0 rows and 3 columns.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table GPW.KRUK_ROK2006 created, with 0 rows and 3 columns.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table GPW.KRUK_ROK2007 created, with 0 rows and 3 columns.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table GPW.KRUK_ROK2008 created, with 0 rows and 3 columns.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table GPW.KRUK_ROK2009 created, with 0 rows and 3 columns.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table GPW.KRUK_ROK2010 created, with 0 rows and 3 columns.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table GPW.KRUK_ROK2011 created, with 0 rows and 3 columns.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table GPW.KRUK_ROK2012 created, with 0 rows and 3 columns.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table GPW.KRUK_ROK2013 created, with 0 rows and 3 columns.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table GPW.KRUK_ROK2014 created, with 0 rows and 3 columns.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table GPW.KRUK_ROK2015 created, with 0 rows and 3 columns.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table GPW.KRUK_ROK2016 created, with 0 rows and 3 columns.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table GPW.KRUK_ROK2017 created, with 0 rows and 3 columns.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table GPW.KRUK_ROK2018 created, with 0 rows and 3 columns.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table GPW.KRUK_ROK2019 created, with 0 rows and 3 columns.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table GPW.KRUK_ROK2020 created, with 0 rows and 3 columns.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table GPW.KRUK_ROK2021 created, with 0 rows and 3 columns.
+NOTE: PROC SQL statement used.
+29         *!*

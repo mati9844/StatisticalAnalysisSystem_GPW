@@ -1,0 +1,7 @@
+{
+  "bundle": "t007_dodaj_tabele",
+  "source_file": "GPW/skrypty/skrypt2.sas",
+  "source_blob_sha": "de3334d89b2a754a50edfb3d0c03e6d419f9ac1a",
+  "source_commit": "bc850a1f551c9eb4d36f9e553be1642c139833f2",
+  "notes": "Macro dodajTabele splitting KRUK into per-year tables with PROC SQL; GPW.KRUK replaced by 5 sample rows."
+}

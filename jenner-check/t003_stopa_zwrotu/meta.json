@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_stopa_zwrotu",
+  "source_file": "GPW/skrypty/skrypt13.sas",
+  "source_blob_sha": "7070ac4bd98900d7f76c4a992f251d30383f32b4",
+  "source_commit": "bc850a1f551c9eb4d36f9e553be1642c139833f2",
+  "notes": "Daily rate of return per row; GPW.Kruk_R replaced by 10 sample rows."
+}

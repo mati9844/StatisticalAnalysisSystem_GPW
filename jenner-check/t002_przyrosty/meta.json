@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_przyrosty",
+  "source_file": "GPW/skrypty/skrypt11.sas",
+  "source_blob_sha": "db6f130c68841f079d0b326263b0dde99bf1a7bb",
+  "source_commit": "bc850a1f551c9eb4d36f9e553be1642c139833f2",
+  "notes": "Absolute and relative price increments with RETAIN/END=/CUROBS=; GPW.Kruk_R replaced by 10 sample rows."
+}

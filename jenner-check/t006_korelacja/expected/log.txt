@@ -1,0 +1,26 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname GPW "%sysfunc(pathname(work))"; /* stand-in for C:\SAS\GPW */
+NOTE: Library GPW assigned path=/tmp/work/r_2766c54a980d43baaf0d6d0b3ad523ee/work/96629959-95a0-4ead-a1d1-4b23a2a6e9f5.
+3
+4          /* sample rows in the shape of GPW.EUR_USD_KRUK */
+5          data GPW.EUR_USD_KRUK;
+6            input data :yymmdd10. usd_sredni euro_sredni kurs_sredni;
+7            format data yymmdd10.;
+8            datalines;
+17         ;
+18         run;
+NOTE: DATA GPW.EUR_USD_KRUK
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set GPW.EUR_USD_KRUK has 8 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+19
+20         proc corr data=GPW.EUR_USD_KRUK;
+21         var usd_sredni euro_sredni kurs_sredni;
+22         run;
+NOTE: PROC CORR data=GPW.EUR_USD_KRUK
+

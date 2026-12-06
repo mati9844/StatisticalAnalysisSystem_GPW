@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_kruk_r",
+  "source_file": "GPW/skrypty/skrypt10.sas",
+  "source_blob_sha": "cf03f1adfa74f0fd934cf8dbbf77359aad00131a",
+  "source_commit": "bc850a1f551c9eb4d36f9e553be1642c139833f2",
+  "notes": "Derives kurs_sredni and rok from the open/close quotes; GPW.KRUK replaced by 10 sample rows, LIBNAME GPW pointed at WORK."
+}

@@ -1,0 +1,37 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname GPW "%sysfunc(pathname(work))"; /* stand-in for C:\SAS\GPW */
+NOTE: Library GPW assigned path=/tmp/work/r_06f069abf4e34f33a68c2c62875dd5fc/work/d32505ed-ef6d-4d35-8dc4-7765012d9905.
+3
+4          /* sample rows in the shape of GPW.KRUK (Data, Kurs_otwarcia, Kurs_zamkniecia) */
+5          data GPW.Kruk;
+6            length Data $10;
+7            input Data $ Kurs_otwarcia Kurs_zamkniecia;
+8            datalines;
+19         ;
+20         run;
+NOTE: DATA GPW.KRUK
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: The data set GPW.KRUK has 10 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+21
+22         data GPW.Kruk_R;
+23         set GPW.Kruk(keep=Data Kurs_otwarcia Kurs_zamkniecia );
+24         kurs_sredni = (Kurs_otwarcia + Kurs_zamkniecia) /2;
+25         data_2 = Input(Data, yymmdd10.);
+26         rok = year(data_2);
+27         drop Data;
+28         drop data_2;
+29         run;
+NOTE: DATA GPW.KRUK_R
+
+
+NOTE: There were 10 observations read from the data set GPW.KRUK.
+NOTE: The data set GPW.KRUK_R has 10 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-06T15:40:00Z",
+  "_captured_run_id": "r_06f069abf4e34f33a68c2c62875dd5fc",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set GPW.KRUK has 10 observations and 3 variables.",
+    "NOTE: The data set GPW.KRUK_R has 10 observations and 4 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

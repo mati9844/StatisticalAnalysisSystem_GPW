@@ -1,0 +1,52 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname GPW "%sysfunc(pathname(work))"; /* stand-in for C:\SAS\GPW */
+NOTE: Library GPW assigned path=/tmp/work/r_b2eaa3119856425e8d68a5fa4636091e/work/349c0aa6-6e91-4d8a-96af-32a9f766b07e.
+3
+4          /* sample rows in the shape of GPW.Kruk_R */
+5          data GPW.Kruk_R;
+6            input Kurs_otwarcia Kurs_zamkniecia kurs_sredni rok;
+7            datalines;
+18         ;
+19         run;
+NOTE: DATA GPW.KRUK_R
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: The data set GPW.KRUK_R has 10 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+20
+21         data GPW.Kruk_przyrosty;
+22         retain kurs_poczatkowy;
+23         retain kurs_koncowy;
+24         set GPW.Kruk_R end=eof curobs=observ1;
+25         if observ1 = 1 then do;
+26         kurs_poczatkowy = kurs_sredni;
+27         end;
+28         if eof then do;
+29         kurs_koncowy = kurs_sredni;
+30         stopa_zwrotu = ((kurs_koncowy - kurs_poczatkowy)/kurs_poczatkowy)*100;
+31         end;
+32         przyrost_absolutny = kurs_sredni - kurs_poczatkowy;
+33         przyrost_wzgledny = (kurs_sredni - kurs_poczatkowy)/kurs_poczatkowy;
+34         run;
+NOTE: DATA GPW.KRUK_PRZYROSTY
+
+
+NOTE: There were 10 observations read from the data set GPW.KRUK_R.
+NOTE: The data set GPW.KRUK_PRZYROSTY has 10 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+35
+36         proc means data = GPW.Kruk_przyrosty mean;
+37         by rok;
+38         var przyrost_wzgledny przyrost_absolutny;
+39         output out = GPW.Kruk_przyrosty_roczne mean=;
+40         format przyrost_wzgledny 8.2 przyrost_absolutny 8.2;
+41         run;
+NOTE: PROC MEANS
+NOTE: Output dataset GPW.KRUK_PRZYROSTY_ROCZNE has 3 observations and 5 variables.
+NOTE: PROC MEANS statement used.

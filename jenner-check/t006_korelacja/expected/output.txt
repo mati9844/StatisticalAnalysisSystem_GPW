@@ -1,0 +1,29 @@
+                                                   The Jenner System                15:26 Sunday, December 6, 2026     1
+
+                                                   The CORR Procedure
+
+                                   3  Variables:  usd_sredni euro_sredni kurs_sredni
+
+
+                                                   Simple Statistics
+
+                   Variable            N        Mean     Std Dev         Sum     Minimum     Maximum
+
+                   usd_sredni          8     3.80859     0.01393    30.46870     3.78610     3.83000
+                   euro_sredni         8     4.25003     0.00979    34.00020     4.23470     4.26500
+                   kurs_sredni         8   154.27500     1.94771        1234   151.80000   157.10000
+
+
+                                        Pearson Correlation Coefficients, N = 8
+                                              Prob > |r| under H0: Rho=0
+
+                                                usd_sredni   euro_sredni   kurs_sredni
+
+                                 usd_sredni        1.00000       0.80069       0.65641
+                                                                  0.0170        0.0771
+
+                                 euro_sredni       0.80069       1.00000       0.30913
+                                                    0.0170                      0.4563
+
+                                 kurs_sredni       0.65641       0.30913       1.00000
+                                                    0.0771        0.4563

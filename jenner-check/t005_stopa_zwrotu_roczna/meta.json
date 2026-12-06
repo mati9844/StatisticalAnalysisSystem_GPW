@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_stopa_zwrotu_roczna",
+  "source_file": "GPW/skrypty/skrypt14.sas",
+  "source_blob_sha": "91f9ff3d1352ee1a905d7b461f07a957b8153f44",
+  "source_commit": "bc850a1f551c9eb4d36f9e553be1642c139833f2",
+  "notes": "PROC MEANS by year of the rate of return; prior step skrypt13 reproduced in the autoexec on 10 sample rows."
+}
